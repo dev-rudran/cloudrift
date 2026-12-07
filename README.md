@@ -6,9 +6,9 @@
   <a href="https://github.com/dev-rudran/cloudrift/actions/workflows/ci.yml"><img src="https://github.com/dev-rudran/cloudrift/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue" alt="Python 3.10 to 3.13">
   <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license">
-  <img src="https://img.shields.io/badge/policies-49-fb923c" alt="49 policies">
+  <img src="https://img.shields.io/badge/policies-50-fb923c" alt="50 policies">
   <img src="https://img.shields.io/badge/SARIF-2.1.0-6f42c1" alt="SARIF 2.1.0">
-  <img src="https://img.shields.io/badge/tests-398%20passing-brightgreen" alt="398 tests passing">
+  <img src="https://img.shields.io/badge/tests-399%20passing-brightgreen" alt="399 tests passing">
 </p>
 
 `cloudrift` is a policy-as-code misconfiguration scanner for Terraform plan and
@@ -59,7 +59,7 @@ Kubernetes application:
 $ cloudrift scan examples/vulnerable --no-color
 cloudrift 0.1.0
 Targets: examples/vulnerable
-Policies: 49   Resources: 23
+Policies: 50   Resources: 23
 
 CRITICAL (8)
   CLDR-0001  S3 bucket ACL grants public access
@@ -74,10 +74,10 @@ CRITICAL (8)
     The bucket policy for logs contains an Allow statement for Principal "*" without a Condition.
     fix: Restrict Principal to known accounts, roles, or services, and add conditions such as aws:SourceVpce or aws:PrincipalOrgID.
 
-  ... 6 more critical findings, 19 high, 16 medium, 7 low, 1 info ...
+  ... 6 more critical findings, 19 high, 17 medium, 7 low, 1 info ...
 
-Summary  51 findings (critical 8, high 19, medium 16, low 7, info 1)
-         resources 23 | policies 49 | evaluations 57 | suppressed 0
+Summary  52 findings (critical 8, high 19, medium 17, low 7, info 1)
+         resources 23 | policies 50 | evaluations 58 | suppressed 0
 Result   FAIL (gate: high)
 ```
 
@@ -156,11 +156,11 @@ The compliant example produces no findings and exits 0:
 $ cloudrift scan examples/compliant --no-color
 cloudrift 0.1.0
 Targets: examples/compliant
-Policies: 49   Resources: 25
+Policies: 50   Resources: 25
 
 No findings.
 Summary  0 findings (critical 0, high 0, medium 0, low 0, info 0)
-         resources 25 | policies 49 | evaluations 53 | suppressed 0
+         resources 25 | policies 50 | evaluations 54 | suppressed 0
 Result   PASS (gate: high)
 ```
 
@@ -189,7 +189,7 @@ unknown plan values are treated as `None`; policies use explicit guards such as
 
 ## Policies
 
-The bundled pack has **49 policies**: 31 AWS and 18 Kubernetes.
+The bundled pack has **50 policies**: 32 AWS and 18 Kubernetes.
 
 | Area | Examples |
 | --- | --- |
@@ -370,9 +370,9 @@ When a baseline is active, the console summary shows new, existing, and fixed
 counts:
 
 ```text
-Summary  51 findings (critical 8, high 19, medium 16, low 7, info 1)
-         resources 23 | policies 49 | evaluations 57 | suppressed 0
-         baseline new 0 | existing 51 | fixed 0
+Summary  52 findings (critical 8, high 19, medium 17, low 7, info 1)
+         resources 23 | policies 50 | evaluations 58 | suppressed 0
+         baseline new 0 | existing 52 | fixed 0
 Result   PASS (gate: high)
 ```
 
@@ -492,7 +492,7 @@ $ ruff format --check .
 $ bandit -r src
 ```
 
-Or run `make check`. The suite has 390 tests and covers all 49 bundled policies
+Or run `make check`. The suite has 400 tests and covers all 50 bundled policies
 in both vulnerable and compliant directions, hostile expression inputs, input
 detection, Terraform and Kubernetes ingestion, configuration, baselines, every
 report format, and the CLI end to end. CI runs Python 3.10, 3.11, 3.12, and

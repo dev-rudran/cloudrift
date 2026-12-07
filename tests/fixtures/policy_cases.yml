@@ -1048,3 +1048,17 @@ CLDR-1018:
         type: LoadBalancer
         ports:
         - port: 80
+CLDR-0032:
+  vulnerable:
+  - provider: aws
+    type: aws_ecr_repository
+    name: app
+    values:
+      name: app
+  compliant:
+  - provider: aws
+    type: aws_ecr_repository
+    name: app
+    values:
+      name: app
+      image_tag_mutability: IMMUTABLE

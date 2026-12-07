@@ -43,3 +43,21 @@ policies:
     references:
       - https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.html
     tags: [ecr, containers, vulnerability-management]
+
+  - id: CLDR-0032
+    title: ECR repository allows mutable image tags
+    description: >-
+      The repository leaves image_tag_mutability at the default MUTABLE
+      setting, so a tag such as "latest" can be overwritten after it has been
+      scanned, signed, or deployed.
+    severity: medium
+    provider: aws
+    resource: aws_ecr_repository
+    assert: upper(resource.image_tag_mutability or "MUTABLE") == "IMMUTABLE"
+    message: ECR repository {name} does not set image_tag_mutability = IMMUTABLE.
+    remediation: >-
+      Set image_tag_mutability = "IMMUTABLE" so a pushed tag cannot be
+      replaced, and publish new versions under a new tag instead.
+    references:
+      - https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-tag-mutability.html
+    tags: [ecr, containers, supply-chain]

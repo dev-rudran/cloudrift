@@ -42,7 +42,7 @@ def test_html_report_header_and_summary_counts() -> None:
     assert "FAIL" in text
     assert "threshold: high" in text
     assert 'id="fact-resources">1<' in text
-    assert 'id="fact-policies">49<' in text
+    assert 'id="fact-policies">50<' in text
     assert 'id="fact-evaluations">7<' in text
     assert 'id="count-critical">1<' in text
     assert 'id="count-high">2<' in text

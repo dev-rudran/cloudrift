@@ -1,17 +1,17 @@
 # Policies
 
-`cloudrift` ships 49 policies: 31 for AWS Terraform and 18 for Kubernetes. Every
+`cloudrift` ships 50 policies: 32 for AWS Terraform and 18 for Kubernetes. Every
 policy is a YAML document with a declarative assertion. Assertions run in a
 restricted expression evaluator that never calls Python `eval`.
 
-- 8 critical, 19 high, 16 medium, 5 low, 1 informational.
+- 8 critical, 19 high, 17 medium, 5 low, 1 informational.
 - Policies are loaded from `src/cloudrift/policies/` and embedded in the wheel.
 - `cloudrift rules list`, `rules show ID`, `rules validate`, and `explain ID`
   inspect the active pack.
 
 ## Bundled policies
 
-### AWS (31)
+### AWS (32)
 
 | ID | Severity | Resource types | Title |
 | --- | --- | --- | --- |
@@ -46,6 +46,7 @@ restricted expression evaluator that never calls Python `eval`.
 | CLDR-0029 | medium | `aws_ecr_repository` | ECR repository does not scan images on push |
 | CLDR-0030 | medium | `aws_secretsmanager_secret` | Secrets Manager secret has no rotation |
 | CLDR-0031 | critical | `aws_instance` | Public instance exposes SSH to the internet |
+| CLDR-0032 | medium | `aws_ecr_repository` | ECR repository allows mutable image tags |
 
 ### Kubernetes (18)
 

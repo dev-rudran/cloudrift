@@ -12,6 +12,7 @@ All notable changes to this project are documented here. The format follows
   filters, free-text search, severity grouping, summary cards, and escaped
   finding content. `--format html` writes it, and a `.html` output path selects
   it automatically.
+- Policy for ECR repositories left at the default MUTABLE image tag setting.
 
 ## [0.1.0] - 2026-11-15
 
