@@ -121,3 +121,28 @@ policies:
     references:
       - https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html
     tags: [kms, encryption, key-management]
+
+  - id: CLDR-0033
+    title: S3 public access block does not block all public access
+    description: >-
+      The bucket's public access block configuration does not set all four
+      controls (block_public_acls, block_public_policy, ignore_public_acls,
+      restrict_public_buckets) to true, leaving a gap through which a future
+      ACL or bucket policy change could expose the bucket publicly.
+    severity: high
+    provider: aws
+    resource: aws_s3_bucket_public_access_block
+    assert: >-
+      resource.block_public_acls is True and
+      resource.block_public_policy is True and
+      resource.ignore_public_acls is True and
+      resource.restrict_public_buckets is True
+    message: >-
+      S3 public access block {name} does not set all four controls to true.
+    remediation: >-
+      Set block_public_acls, block_public_policy, ignore_public_acls, and
+      restrict_public_buckets all to true unless the bucket has a documented
+      reason to serve public content.
+    references:
+      - https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+    tags: [s3, storage, public-access, cis-aws-2.1.5]

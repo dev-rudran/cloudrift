@@ -1062,3 +1062,24 @@ CLDR-0032:
     values:
       name: app
       image_tag_mutability: IMMUTABLE
+CLDR-0033:
+  vulnerable:
+  - provider: aws
+    type: aws_s3_bucket_public_access_block
+    name: logs
+    values:
+      bucket: logs
+      block_public_acls: true
+      block_public_policy: true
+      ignore_public_acls: false
+      restrict_public_buckets: true
+  compliant:
+  - provider: aws
+    type: aws_s3_bucket_public_access_block
+    name: logs
+    values:
+      bucket: logs
+      block_public_acls: true
+      block_public_policy: true
+      ignore_public_acls: true
+      restrict_public_buckets: true
