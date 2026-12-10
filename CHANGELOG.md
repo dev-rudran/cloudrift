@@ -13,6 +13,8 @@ All notable changes to this project are documented here. The format follows
   finding content. `--format html` writes it, and a `.html` output path selects
   it automatically.
 - Policy for ECR repositories left at the default MUTABLE image tag setting.
+- Policy for S3 public access blocks that do not enable all four block
+  settings.
 
 ## [0.1.0] - 2026-11-15
 
