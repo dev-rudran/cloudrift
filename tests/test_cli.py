@@ -70,7 +70,7 @@ def test_rules_list(capsys: pytest.CaptureFixture[str]) -> None:
     lines = out.splitlines()
     assert code == 0
     assert lines[0].startswith("ID")
-    assert len(lines) == 52
+    assert len(lines) == 53
     assert any(line.startswith("CLDR-0001") for line in lines)
     assert any(line.startswith("CLDR-1018") for line in lines)
 
@@ -94,7 +94,7 @@ def test_rules_show_unknown_id(capsys: pytest.CaptureFixture[str]) -> None:
 def test_rules_validate_bundled(capsys: pytest.CaptureFixture[str]) -> None:
     code, out, err = run(capsys, "rules", "validate")
     assert code == 0
-    assert out == "51 policies valid\n"
+    assert out == "52 policies valid\n"
     assert err == ""
 
 
@@ -234,7 +234,7 @@ def test_scan_custom_policy_dir(capsys: pytest.CaptureFixture[str], tmp_path: Pa
 def test_scan_list_rules(capsys: pytest.CaptureFixture[str]) -> None:
     code, out, _ = run(capsys, "scan", "--list-rules")
     assert code == 0
-    assert out.count("\n") == 52
+    assert out.count("\n") == 53
     assert "CLDR-0001" in out
 
 

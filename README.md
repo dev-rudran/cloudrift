@@ -6,9 +6,9 @@
   <a href="https://github.com/dev-rudran/cloudrift/actions/workflows/ci.yml"><img src="https://github.com/dev-rudran/cloudrift/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue" alt="Python 3.10 to 3.13">
   <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license">
-  <img src="https://img.shields.io/badge/policies-51-fb923c" alt="51 policies">
+  <img src="https://img.shields.io/badge/policies-52-fb923c" alt="52 policies">
   <img src="https://img.shields.io/badge/SARIF-2.1.0-6f42c1" alt="SARIF 2.1.0">
-  <img src="https://img.shields.io/badge/tests-402%20passing-brightgreen" alt="402 tests passing">
+  <img src="https://img.shields.io/badge/tests-404%20passing-brightgreen" alt="404 tests passing">
 </p>
 
 `cloudrift` is a policy-as-code misconfiguration scanner for Terraform plan and
@@ -189,7 +189,7 @@ unknown plan values are treated as `None`; policies use explicit guards such as
 
 ## Policies
 
-The bundled pack has **51 policies**: 33 AWS and 18 Kubernetes.
+The bundled pack has **52 policies**: 34 AWS and 18 Kubernetes.
 
 | Area | Examples |
 | --- | --- |
@@ -492,7 +492,7 @@ $ ruff format --check .
 $ bandit -r src
 ```
 
-Or run `make check`. The suite has 402 tests and covers all 51 bundled policies
+Or run `make check`. The suite has 404 tests and covers all 52 bundled policies
 in both vulnerable and compliant directions, hostile expression inputs, input
 detection, Terraform and Kubernetes ingestion, configuration, baselines, every
 report format, and the CLI end to end. CI runs Python 3.10, 3.11, 3.12, and

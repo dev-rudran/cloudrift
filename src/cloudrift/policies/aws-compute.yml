@@ -61,3 +61,28 @@ policies:
     references:
       - https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-tag-mutability.html
     tags: [ecr, containers, supply-chain]
+
+  - id: CLDR-0034
+    title: EKS cluster API endpoint is publicly reachable from anywhere
+    description: >-
+      The EKS cluster exposes its Kubernetes API server endpoint publicly and
+      does not restrict public_access_cidrs, so the control plane is reachable
+      from 0.0.0.0/0. Terraform enables the public endpoint by default.
+    severity: high
+    provider: aws
+    resource: aws_eks_cluster
+    assert: >-
+      not any(
+        config.endpoint_public_access is not False
+        and "0.0.0.0/0" in (config.public_access_cidrs or ["0.0.0.0/0"])
+        for config in (resource.vpc_config or [])
+      )
+    message: EKS cluster {name} exposes its API endpoint publicly to 0.0.0.0/0.
+    remediation: >-
+      Set vpc_config { endpoint_private_access = true, endpoint_public_access =
+      false }, or keep the public endpoint and restrict public_access_cidrs to
+      known administrator ranges.
+    references:
+      - https://docs.aws.amazon.com/eks/latest/userguide/cluster-endpoint.html
+      - https://docs.aws.amazon.com/eks/latest/best-practices/control-plane.html
+    tags: [eks, kubernetes, network, public-access, cis-eks-5.4.2]

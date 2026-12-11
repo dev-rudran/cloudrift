@@ -15,6 +15,7 @@ All notable changes to this project are documented here. The format follows
 - Policy for ECR repositories left at the default MUTABLE image tag setting.
 - Policy for S3 public access blocks that do not enable all four block
   settings.
+- Policy for EKS clusters whose public API endpoint is open to 0.0.0.0/0.
 
 ## [0.1.0] - 2026-11-15
 
