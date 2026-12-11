@@ -67,3 +67,25 @@ policies:
     references:
       - https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_DeleteInstance.html
     tags: [rds, database, resilience]
+
+  - id: CLDR-0035
+    title: RDS instance does not use IAM database authentication
+    description: >-
+      The MySQL, MariaDB or PostgreSQL RDS instance relies only on static
+      database passwords. IAM database authentication issues short-lived tokens
+      tied to IAM identities and avoids long-lived credentials. Aurora members
+      are skipped because the setting lives on aws_rds_cluster.
+    severity: medium
+    provider: aws
+    resource: aws_db_instance
+    assert: >-
+      resource.iam_database_authentication_enabled is True
+      or resource.engine not in ["mysql", "mariadb", "postgres"]
+    message: RDS instance {name} does not enable IAM database authentication.
+    remediation: >-
+      Set iam_database_authentication_enabled = true and grant rds-db:connect
+      to the IAM roles that need database access.
+    references:
+      - https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.html
+      - https://docs.aws.amazon.com/securityhub/latest/userguide/rds-controls.html#rds-10
+    tags: [rds, database, iam, authentication, aws-fsbp-rds-10]

@@ -6,9 +6,9 @@
   <a href="https://github.com/dev-rudran/cloudrift/actions/workflows/ci.yml"><img src="https://github.com/dev-rudran/cloudrift/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue" alt="Python 3.10 to 3.13">
   <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license">
-  <img src="https://img.shields.io/badge/policies-52-fb923c" alt="52 policies">
+  <img src="https://img.shields.io/badge/policies-53-fb923c" alt="53 policies">
   <img src="https://img.shields.io/badge/SARIF-2.1.0-6f42c1" alt="SARIF 2.1.0">
-  <img src="https://img.shields.io/badge/tests-404%20passing-brightgreen" alt="404 tests passing">
+  <img src="https://img.shields.io/badge/tests-406%20passing-brightgreen" alt="406 tests passing">
 </p>
 
 `cloudrift` is a policy-as-code misconfiguration scanner for Terraform plan and
@@ -76,7 +76,7 @@ CRITICAL (8)
 
   ... 6 more critical findings, 19 high, 17 medium, 7 low, 1 info ...
 
-Summary  52 findings (critical 8, high 19, medium 17, low 7, info 1)
+Summary  53 findings (critical 8, high 19, medium 18, low 7, info 1)
          resources 23 | policies 50 | evaluations 58 | suppressed 0
 Result   FAIL (gate: high)
 ```
@@ -189,7 +189,7 @@ unknown plan values are treated as `None`; policies use explicit guards such as
 
 ## Policies
 
-The bundled pack has **52 policies**: 34 AWS and 18 Kubernetes.
+The bundled pack has **53 policies**: 35 AWS and 18 Kubernetes.
 
 | Area | Examples |
 | --- | --- |
@@ -370,9 +370,9 @@ When a baseline is active, the console summary shows new, existing, and fixed
 counts:
 
 ```text
-Summary  52 findings (critical 8, high 19, medium 17, low 7, info 1)
+Summary  53 findings (critical 8, high 19, medium 18, low 7, info 1)
          resources 23 | policies 50 | evaluations 58 | suppressed 0
-         baseline new 0 | existing 52 | fixed 0
+         baseline new 0 | existing 53 | fixed 0
 Result   PASS (gate: high)
 ```
 
@@ -492,7 +492,7 @@ $ ruff format --check .
 $ bandit -r src
 ```
 
-Or run `make check`. The suite has 404 tests and covers all 52 bundled policies
+Or run `make check`. The suite has 406 tests and covers all 53 bundled policies
 in both vulnerable and compliant directions, hostile expression inputs, input
 detection, Terraform and Kubernetes ingestion, configuration, baselines, every
 report format, and the CLI end to end. CI runs Python 3.10, 3.11, 3.12, and

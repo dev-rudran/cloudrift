@@ -70,7 +70,7 @@ def test_rules_list(capsys: pytest.CaptureFixture[str]) -> None:
     lines = out.splitlines()
     assert code == 0
     assert lines[0].startswith("ID")
-    assert len(lines) == 53
+    assert len(lines) == 54
     assert any(line.startswith("CLDR-0001") for line in lines)
     assert any(line.startswith("CLDR-1018") for line in lines)
 
@@ -94,7 +94,7 @@ def test_rules_show_unknown_id(capsys: pytest.CaptureFixture[str]) -> None:
 def test_rules_validate_bundled(capsys: pytest.CaptureFixture[str]) -> None:
     code, out, err = run(capsys, "rules", "validate")
     assert code == 0
-    assert out == "52 policies valid\n"
+    assert out == "53 policies valid\n"
     assert err == ""
 
 
@@ -135,7 +135,7 @@ def test_explain_unknown_id(capsys: pytest.CaptureFixture[str]) -> None:
 def test_scan_vulnerable_console(capsys: pytest.CaptureFixture[str]) -> None:
     code, out, err = run(capsys, "scan", str(VULNERABLE), "--no-color")
     assert code == 1
-    assert "Summary  52 findings (critical 8, high 19, medium 17, low 7, info 1)" in out
+    assert "Summary  53 findings (critical 8, high 19, medium 18, low 7, info 1)" in out
     assert "Result   FAIL (gate: high)" in out
     assert "CLDR-0001" in out
     assert "CLDR-1018" in out
@@ -154,10 +154,10 @@ def test_scan_json_report(capsys: pytest.CaptureFixture[str]) -> None:
     assert code == 1
     document = json.loads(out)
     assert document["tool"]["name"] == "cloudrift"
-    assert document["summary"]["findings"] == 52
+    assert document["summary"]["findings"] == 53
     assert document["summary"]["by_severity"]["critical"] == 8
     assert document["summary"]["gate"]["status"] == "fail"
-    assert len(document["findings"]) == 52
+    assert len(document["findings"]) == 53
     assert all(finding["policy_id"].startswith("CLDR-") for finding in document["findings"])
 
 
@@ -180,7 +180,7 @@ def test_scan_sarif_report(capsys: pytest.CaptureFixture[str]) -> None:
     assert document["version"] == "2.1.0"
     run_info = document["runs"][0]
     assert run_info["tool"]["driver"]["name"] == "cloudrift"
-    assert len(run_info["results"]) == 52
+    assert len(run_info["results"]) == 53
     assert run_info["results"][0]["ruleId"].startswith("CLDR-")
 
 
@@ -234,7 +234,7 @@ def test_scan_custom_policy_dir(capsys: pytest.CaptureFixture[str], tmp_path: Pa
 def test_scan_list_rules(capsys: pytest.CaptureFixture[str]) -> None:
     code, out, _ = run(capsys, "scan", "--list-rules")
     assert code == 0
-    assert out.count("\n") == 53
+    assert out.count("\n") == 54
     assert "CLDR-0001" in out
 
 
@@ -342,7 +342,7 @@ def test_scan_inline_ignore(capsys: pytest.CaptureFixture[str]) -> None:
     assert code == 0
     document = json.loads(out)
     assert document["summary"]["findings"] == 0
-    assert document["summary"]["suppressed"] == 52
+    assert document["summary"]["suppressed"] == 53
 
 
 def test_scan_config_ignore_and_gate(capsys: pytest.CaptureFixture[str], tmp_path: Path) -> None:
@@ -357,7 +357,7 @@ def test_scan_config_ignore_and_gate(capsys: pytest.CaptureFixture[str], tmp_pat
     code, out, _ = run(capsys, "scan", str(VULNERABLE), "-f", "json")
     assert code == 0
     document = json.loads(out)
-    assert document["summary"]["findings"] == 51
+    assert document["summary"]["findings"] == 52
     assert document["summary"]["suppressed"] == 1
     assert document["summary"]["gate"]["fail_on"] == "never"
 
@@ -374,7 +374,7 @@ def test_scan_expired_ignore_is_stale(capsys: pytest.CaptureFixture[str], tmp_pa
     code, out, err = run(capsys, "scan", str(VULNERABLE), "-f", "json")
     assert code == 0
     document = json.loads(out)
-    assert document["summary"]["findings"] == 52
+    assert document["summary"]["findings"] == 53
     assert document["summary"]["suppressed"] == 0
     assert document["stale_ignores"]
     assert "expired 2020-01-01" in err
@@ -406,7 +406,7 @@ def test_scan_baseline_write_then_gate(capsys: pytest.CaptureFixture[str], tmp_p
         "json",
     )
     assert code == 1
-    assert f"baseline written to {baseline} (52 findings)" in err
+    assert f"baseline written to {baseline} (53 findings)" in err
     assert json.loads(baseline.read_text(encoding="utf-8"))["findings"]
 
     code_clean, out, _ = run(
@@ -414,10 +414,10 @@ def test_scan_baseline_write_then_gate(capsys: pytest.CaptureFixture[str], tmp_p
     )
     assert code_clean == 0
     document = json.loads(out)
-    assert document["summary"]["findings"] == 52
+    assert document["summary"]["findings"] == 53
     assert document["summary"]["baseline"] == {
         "new": 0,
-        "existing": 52,
+        "existing": 53,
         "fixed": 0,
         "enabled": True,
         "fixed_findings": [],
@@ -444,7 +444,7 @@ def test_scan_baseline_reports_new_findings(
     )
     assert code_scan == 1
     document = json.loads(out)
-    assert document["summary"]["baseline"]["new"] == 52
+    assert document["summary"]["baseline"]["new"] == 53
     assert document["summary"]["baseline"]["existing"] == 0
 
 

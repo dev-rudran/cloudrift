@@ -1,6 +1,6 @@
 # Policies
 
-`cloudrift` ships 52 policies: 34 for AWS Terraform and 18 for Kubernetes. Every
+`cloudrift` ships 53 policies: 35 for AWS Terraform and 18 for Kubernetes. Every
 policy is a YAML document with a declarative assertion. Assertions run in a
 restricted expression evaluator that never calls Python `eval`.
 
@@ -11,7 +11,7 @@ restricted expression evaluator that never calls Python `eval`.
 
 ## Bundled policies
 
-### AWS (33)
+### AWS (35)
 
 | ID | Severity | Resource types | Title |
 | --- | --- | --- | --- |
@@ -49,6 +49,7 @@ restricted expression evaluator that never calls Python `eval`.
 | CLDR-0032 | medium | `aws_ecr_repository` | ECR repository allows mutable image tags |
 | CLDR-0033 | high | `aws_s3_bucket_public_access_block` | S3 public access block does not block all public access |
 | CLDR-0034 | high | `aws_eks_cluster` | EKS cluster API endpoint is publicly reachable from anywhere |
+| CLDR-0035 | medium | `aws_db_instance` | RDS instance does not use IAM database authentication |
 
 ### Kubernetes (18)
 

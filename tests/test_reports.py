@@ -30,7 +30,7 @@ def test_json_schema_and_content() -> None:
     assert summary["findings"] == 1
     assert summary["by_severity"]["high"] == 1
     assert summary["resources"] == 1
-    assert summary["policies"] == 52
+    assert summary["policies"] == 53
     assert summary["gate"] == {"fail_on": "high", "status": "fail"}
     assert summary["exit_code"] == 1
     assert data["findings"][0]["policy_id"] == "CLDR-0001"
@@ -122,7 +122,7 @@ def test_sarif_top_level_shape() -> None:
     driver = run["tool"]["driver"]
     assert driver["name"] == "cloudrift"
     assert driver["version"] == "0.1.0"
-    assert len(driver["rules"]) == 52
+    assert len(driver["rules"]) == 53
     assert driver["rules"][0]["id"] == "CLDR-0001"
     assert driver["rules"][0]["defaultConfiguration"]["level"] == "error"
     [result] = run["results"]

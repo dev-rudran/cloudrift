@@ -1122,3 +1122,38 @@ CLDR-0034:
         endpoint_public_access: true
         public_access_cidrs:
         - 203.0.113.0/24
+CLDR-0035:
+  vulnerable:
+  - provider: aws
+    type: aws_db_instance
+    name: pg
+    values:
+      identifier: pg
+      engine: postgres
+      iam_database_authentication_enabled: false
+  - provider: aws
+    type: aws_db_instance
+    name: mysql
+    values:
+      identifier: mysql
+      engine: mysql
+  compliant:
+  - provider: aws
+    type: aws_db_instance
+    name: pg
+    values:
+      identifier: pg
+      engine: postgres
+      iam_database_authentication_enabled: true
+  - provider: aws
+    type: aws_db_instance
+    name: mssql
+    values:
+      identifier: mssql
+      engine: sqlserver-se
+  - provider: aws
+    type: aws_db_instance
+    name: aurora
+    values:
+      identifier: aurora
+      engine: aurora-postgresql
